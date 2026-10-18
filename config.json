@@ -1,0 +1,24 @@
+{
+  "DESIGN_NAME": "MMM",
+  "VERILOG_FILES": [
+    "dir::MMM.sv",
+    "dir::fifo.sv",
+    "dir::Pipelined_MAC.sv",
+    "dir::input_mems.sv"
+  ],
+  "CLOCK_PERIOD": 21.79,
+  "CLOCK_PORT": "clk",
+  "FP_CORE_UTIL": 30,
+  "DIE_AREA": "0 0 2500 2500",
+  "FP_SIZING": "absolute",
+  "RUN_POST_GPL_DESIGN_REPAIR": true,
+  "RUN_POST_CTS_RESIZER_TIMING": true,
+  "GRT_RESIZER_TIMING_OPTIMIZATIONS": true,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 50,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 50,
+  "GRT_ALLOW_CONGESTION": true,
+  "GRT_ADJUSTMENT": 0.05,
+  "RUN_ANTENNA_REPAIR": true,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+  "MAX_FANOUT_CONSTRAINT": 16
+}

@@ -1,0 +1,12 @@
+# LibreLane run outputs (very large; regenerate with ./run.sh)
+runs/
+
+# Python
+.venv/
+__pycache__/
+
+# Auto-generated config backups from librelane_optimizer.py
+config.backup_*.json
+
+# Windows download metadata
+*:Zone.Identifier
