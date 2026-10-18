@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Show the run history table and generate the trend chart (run_trend.png).
-# Usage: ./history.sh [runs/]
+# Usage: scripts/history.sh [runs/]
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 TARGET="${1:-runs/}"
 
@@ -11,5 +11,5 @@ LIBSTDCPP=$(find /nix/store -maxdepth 3 -name "libstdc++.so.6" 2>/dev/null \
             | grep "gcc-[0-9]" | head -1)
 LIBSTDCPP_DIR=$(dirname "$LIBSTDCPP" 2>/dev/null || echo "")
 
-LD_LIBRARY_PATH="$LIBSTDCPP_DIR" python3 librelane_optimizer.py \
+LD_LIBRARY_PATH="$LIBSTDCPP_DIR" python3 scripts/librelane_optimizer.py \
   --history "$TARGET"

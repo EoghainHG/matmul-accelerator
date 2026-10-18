@@ -5,10 +5,10 @@ Parses metrics.json, visualizes timing across corners, tracks run history,
 and auto-tunes config.json to fix violations ranked by severity.
 
 Usage:
-  python3 librelane_optimizer.py --metrics runs/<timestamp>/final/metrics.json
-  python3 librelane_optimizer.py --latest runs/
-  python3 librelane_optimizer.py --latest runs/ --config config.json --run
-  python3 librelane_optimizer.py --history runs/          # trend across all runs
+  python3 scripts/librelane_optimizer.py --metrics runs/<timestamp>/final/metrics.json
+  python3 scripts/librelane_optimizer.py --latest runs/
+  python3 scripts/librelane_optimizer.py --latest runs/ --config config.json --run
+  python3 scripts/librelane_optimizer.py --history runs/          # trend across all runs
 """
 
 import json

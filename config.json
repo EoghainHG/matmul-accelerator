@@ -1,10 +1,10 @@
 {
   "DESIGN_NAME": "MMM",
   "VERILOG_FILES": [
-    "dir::MMM.sv",
-    "dir::fifo.sv",
-    "dir::Pipelined_MAC.sv",
-    "dir::input_mems.sv"
+    "dir::rtl/MMM.sv",
+    "dir::rtl/fifo.sv",
+    "dir::rtl/Pipelined_MAC.sv",
+    "dir::rtl/input_mems.sv"
   ],
   "CLOCK_PERIOD": 21.79,
   "CLOCK_PORT": "clk",

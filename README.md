@@ -1,6 +1,23 @@
 # matmul-accelerator — Matrix Multiply Accelerator
 
-A parameterized, AXI-Stream matrix-matrix multiplier (`MMM`) written in SystemVerilog and hardened to GDS with [LibreLane](https://github.com/librelane/librelane) on the SkyWater sky130 PDK. The repo also includes `librelane_optimizer.py`, a Python tool that reads a run's metrics, ranks timing and signal-integrity violations, tunes `config.json`, and reruns the flow.
+A parameterized, AXI-Stream matrix-matrix multiplier (`MMM`) written in SystemVerilog and hardened to GDS with [LibreLane](https://github.com/librelane/librelane) on the SkyWater sky130 PDK. The repo also includes `scripts/librelane_optimizer.py`, a Python tool that reads a run's metrics, ranks timing and signal-integrity violations, tunes `config.json`, and reruns the flow.
+
+## Repository layout
+
+```
+.
+├── rtl/                     SystemVerilog sources
+│   ├── MMM.sv
+│   ├── input_mems.sv
+│   ├── Pipelined_MAC.sv
+│   └── fifo.sv
+├── scripts/                 Flow and analysis helpers
+│   ├── librelane_optimizer.py
+│   └── *.sh
+├── config.json              LibreLane configuration
+├── librelane_run_history.json
+└── runs/                    LibreLane outputs (not committed)
+```
 
 ## Hardware
 
@@ -40,10 +57,10 @@ flowchart LR
 
 | File | Module(s) | Role |
 |---|---|---|
-| `MMM.sv` | `MMM` | Top level. A three-state FSM (`mem` → `compute` → `outfifo`) steps through every (m, n) output, runs K MAC cycles for each one, then writes the result to the output FIFO. |
-| `input_mems.sv` | `input_mems`, `memory` | Takes in A and then B over AXI-Stream and stores them in two single-port memories. `TUSER[0]` (`newA`) set to 0 skips loading A, so A is reused with a new B. `TUSER[K_BITS:1]` carries K. |
-| `Pipelined_MAC.sv` | `mac_pipe` | Two-stage multiply-accumulate (a registered product, then an add). Overflow saturates at the signed 32-bit limits. |
-| `fifo.sv` | `fifo_out`, `memory_dual_port` | Circular output buffer of depth N that drives the output AXI-Stream with back-pressure (`TREADY`). |
+| `rtl/MMM.sv` | `MMM` | Top level. A three-state FSM (`mem` → `compute` → `outfifo`) steps through every (m, n) output, runs K MAC cycles for each one, then writes the result to the output FIFO. |
+| `rtl/input_mems.sv` | `input_mems`, `memory` | Takes in A and then B over AXI-Stream and stores them in two single-port memories. `TUSER[0]` (`newA`) set to 0 skips loading A, so A is reused with a new B. `TUSER[K_BITS:1]` carries K. |
+| `rtl/Pipelined_MAC.sv` | `mac_pipe` | Two-stage multiply-accumulate (a registered product, then an add). Overflow saturates at the signed 32-bit limits. |
+| `rtl/fifo.sv` | `fifo_out`, `memory_dual_port` | Circular output buffer of depth N that drives the output AXI-Stream with back-pressure (`TREADY`). |
 
 ### Input protocol
 
@@ -57,7 +74,7 @@ flowchart LR
     RTL[SystemVerilog RTL] --> CFG[config.json]
     CFG --> LL["LibreLane<br/>(Yosys → OpenROAD → Magic/KLayout)"]
     LL --> RUNS["runs/RUN_*/<br/>metrics.json, GDS, reports"]
-    RUNS --> OPT["librelane_optimizer.py<br/>rank violations · auto-tune"]
+    RUNS --> OPT["scripts/librelane_optimizer.py<br/>rank violations · auto-tune"]
     OPT -- backup + patched config --> CFG
     OPT --> HIST[(librelane_run_history.json)]
     OPT --> PNG[charts: corner_timing / slew_cap / run_trend]
@@ -80,15 +97,15 @@ The optimizer checks setup slack at the slow corners (ss, 100 °C, 1.60 V), hold
 
 ## Usage
 
-These scripts expect LibreLane's nix shell at `~/librelane/shell.nix`.
+These scripts expect LibreLane's nix shell at `~/librelane/shell.nix`. You can run them from any directory, because each one switches to the repo root first.
 
 | Script | What it does |
 |---|---|
-| `./run.sh` | Full LibreLane run from scratch |
-| `./analyze.sh` | Print the latest run's violations ranked by severity (read-only) |
-| `./optimize.sh` | Analyze, patch `config.json` (with a backup), and resume LibreLane from the right step |
-| `./charts.sh` | Regenerate the three PNG charts |
-| `./history.sh` | Print the run-history table and the trend chart |
-| `./lastrun.sh` | Open the latest GDS in KLayout |
+| `scripts/run.sh` | Full LibreLane run from scratch |
+| `scripts/analyze.sh` | Print the latest run's violations ranked by severity (read-only) |
+| `scripts/optimize.sh` | Analyze, patch `config.json` (with a backup), and resume LibreLane from the right step |
+| `scripts/charts.sh` | Regenerate the three PNG charts |
+| `scripts/history.sh` | Print the run-history table and the trend chart |
+| `scripts/lastrun.sh` | Open the latest GDS in KLayout |
 
 Run outputs go to `runs/` and are not committed.

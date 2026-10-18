@@ -4,9 +4,9 @@
 #
 # Requires matplotlib/numpy, which need libstdc++ from the nix store.
 # This script finds it automatically — no manual nix shell needed.
-# Usage: ./charts.sh [runs/]
+# Usage: scripts/charts.sh [runs/]
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 TARGET="${1:-runs/}"
 
@@ -21,12 +21,12 @@ else
 fi
 
 if [ -d "$TARGET" ]; then
-    LD_LIBRARY_PATH="$LIBSTDCPP_DIR" python3 librelane_optimizer.py \
+    LD_LIBRARY_PATH="$LIBSTDCPP_DIR" python3 scripts/librelane_optimizer.py \
       --latest "$TARGET" \
       --config config.json \
       --history "$TARGET"
 else
-    LD_LIBRARY_PATH="$LIBSTDCPP_DIR" python3 librelane_optimizer.py \
+    LD_LIBRARY_PATH="$LIBSTDCPP_DIR" python3 scripts/librelane_optimizer.py \
       --metrics "$TARGET" \
       --config config.json \
       --history "$(dirname "$(dirname "$(dirname "$TARGET")")")"
@@ -34,4 +34,4 @@ fi
 
 echo ""
 echo "Charts saved to:"
-ls -lh "$(dirname "$0")"/*.png 2>/dev/null || echo "  (none found)"
+ls -lh ./*.png 2>/dev/null || echo "  (none found)"
