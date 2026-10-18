@@ -1,4 +1,4 @@
-# 507 — Matrix-Matrix Multiplier ASIC
+# matmul-accelerator — Matrix Multiply Accelerator
 
 A parameterized, AXI-Stream matrix-matrix multiplier (`MMM`) written in SystemVerilog and hardened to GDS with [LibreLane](https://github.com/librelane/librelane) on the SkyWater sky130 PDK. The repo also includes `librelane_optimizer.py`, a Python tool that reads a run's metrics, ranks timing and signal-integrity violations, tunes `config.json`, and reruns the flow.
 
@@ -77,10 +77,6 @@ The optimizer checks setup slack at the slow corners (ss, 100 °C, 1.60 V), hold
 | Power | 16.9 mW |
 | Cell area | 240,902 µm² (2500 × 2500 µm die) |
 | Remaining | 4 slew, 3 cap, 16 fanout violations (tt); 33 antenna nets |
-
-![Timing across corners](corner_timing.png)
-![Run trend](run_trend.png)
-![Slew and capacitance](slew_cap.png)
 
 ## Usage
 

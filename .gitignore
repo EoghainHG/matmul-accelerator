@@ -10,3 +10,6 @@ config.backup_*.json
 
 # Windows download metadata
 *:Zone.Identifier
+
+# Generated charts (regenerate with ./charts.sh)
+*.png
